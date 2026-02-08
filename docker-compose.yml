@@ -1,0 +1,19 @@
+services:
+  yamtrack:
+    container_name: yamtrack
+    image: ghcr.io/fuzzygrim/yamtrack
+    depends_on:
+      - redis
+    environment:
+      - SECRET=R2OKSmPaA+9nJ7fU1N8Ge48BmBNxF0lc0qwJeTz0/zs=
+      - REDIS_URL=redis://redis:6379
+    volumes:
+      - ./db:/yamtrack/db
+    ports:
+      - "8000:8000"
+
+  redis:
+    container_name: yamtrack-redis
+    image: redis:7-alpine
+    volumes:
+      - ./data:/data

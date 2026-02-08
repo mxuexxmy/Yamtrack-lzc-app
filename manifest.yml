@@ -1,0 +1,30 @@
+lzc-sdk-version: "0.1"
+name: Yamtrack
+package: xyz.mxue.yamtrack
+version: 0.0.1
+description: Yamtrack 是一个用于电影、电视节目、动漫、漫画、视频游戏和书籍的自托管媒体跟踪器。
+homepage: https://github.com/FuzzyGrim/Yamtrack
+author: FuzzyGrim
+application:
+  subdomain: yamtrack
+  background_task: false
+  multi_instance: false
+  gpu_accel: false
+  kvm_accel: false
+  usb_accel: false
+  routes:
+    - /=http://yamtrack.xyz.mxue.yamtrack.lzcapp:8000/
+services:
+  yamtrack:
+    image: registry.lazycat.cloud/mxuexxmy/fuzzygrim/yamtrack:bced1919a34c0538
+    environment:
+      - SECRET=R2OKSmPaA+9nJ7fU1N8Ge48BmBNxF0lc0qwJeTz0/zs
+      - REDIS_URL=redis://redis:6379
+    depends_on:
+      - redis
+    binds:
+      - /lzcapp/var/db:/yamtrack/db
+  redis:
+    image: registry.lazycat.cloud/mxuexxmy/library/redis:519f0189dfdee3bc
+    binds:
+      - /lzcapp/var/data:/data

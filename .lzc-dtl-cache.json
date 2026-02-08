@@ -1,0 +1,38 @@
+{
+  "name": "Yamtrack",
+  "package": "xyz.mxue.yamtrack",
+  "description": "Yamtrack 是一个用于电影、电视节目、动漫、漫画、视频游戏和书籍的自托管媒体跟踪器。",
+  "homepage": "https://github.com/FuzzyGrim/Yamtrack",
+  "author": "FuzzyGrim",
+  "app_features": [],
+  "subdomain": "yamtrack",
+  "version": "0.0.1",
+  "iconPath": "android-chrome-192x192.png",
+  "composePath": "docker-compose.yml",
+  "unsupported_platforms": [],
+  "lastRouteType": "from_compose",
+  "port_mappings": {
+    "yamtrack_8000_8000": {
+      "use": true,
+      "type": "http",
+      "path": "/",
+      "targetPath": "/"
+    }
+  },
+  "image_ghcr.io_fuzzygrim_yamtrack": {
+    "originalImage": "ghcr.io/fuzzygrim/yamtrack",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/fuzzygrim/yamtrack:bced1919a34c0538",
+    "timestamp": "2025-04-14T12:59:12.115Z"
+  },
+  "yamtrack_volume_/yamtrack/db_action": "emptyDir",
+  "yamtrack_volume_/yamtrack/db_location": "app_data",
+  "image_redis_7-alpine": {
+    "originalImage": "redis:7-alpine",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/library/redis:519f0189dfdee3bc",
+    "timestamp": "2025-04-14T12:59:24.608Z"
+  },
+  "redis_volume_/data_action": "emptyDir",
+  "redis_volume_/data_location": "app_data"
+}
